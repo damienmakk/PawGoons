@@ -18,14 +18,13 @@ namespace Pawgoons.UI
         [SerializeField] Slider fullnessBar;
         [SerializeField] TMP_Text fullnessLabel;
         [SerializeField] TMP_Text xpLabel;
-        [Tooltip("Optional: shows happiness and energy.")]
         [SerializeField] TMP_Text needsLabel;
         [SerializeField] TMP_Text progressLabel;
-        [Tooltip("Optional: shows which tasks are done.")]
         [SerializeField] TMP_Text taskListLabel;
 
         [Header("Action buttons")]
         [SerializeField] Button feedButton;
+        [Tooltip("Optional now: petting is done by tapping the pet. Leave empty or hide the button.")]
         [SerializeField] Button petButton;
         [SerializeField] Button playButton;
 
@@ -55,9 +54,10 @@ namespace Pawgoons.UI
             session.ProgressChanged += RefreshProgress;
             tracker.CardSpawned += OnCardSpawned;
             tracker.CardTrackingChanged += OnCardTrackingChanged;
+            PetTouchInteraction.Tapped += OnPetTapped;
 
             feedButton.onClick.AddListener(OnFeedPressed);
-            petButton.onClick.AddListener(OnPetPressed);
+            if (petButton != null) petButton.onClick.AddListener(OnPetPressed);
             playButton.onClick.AddListener(OnPlayPressed);
 
             RefreshStats();
@@ -80,6 +80,7 @@ namespace Pawgoons.UI
                 tracker.CardSpawned -= OnCardSpawned;
                 tracker.CardTrackingChanged -= OnCardTrackingChanged;
             }
+            PetTouchInteraction.Tapped -= OnPetTapped;
         }
 
         void Update()
@@ -123,6 +124,12 @@ namespace Pawgoons.UI
             if (!CanAct()) return;
             Handle(_pet.Pet(), CareTask.Pet,
                 $"Aww! +{PetBalance.PetHappiness:0} Happiness  +{PetBalance.PetXp} XP");
+        }
+
+        void OnPetTapped(PetTouchInteraction tapped)
+        {
+            if (_petObject == null || tapped.gameObject != _petObject) return;
+            OnPetPressed();
         }
 
         void OnPlayPressed()
@@ -178,7 +185,7 @@ namespace Pawgoons.UI
             if (taskListLabel != null)
                 taskListLabel.text =
                     $"Feed - {(session.IsDone(CareTask.Feed) ? "done" : "to do")}\n" +
-                    $"Pet - {(session.IsDone(CareTask.Pet) ? "done" : "to do")}\n" +
+                    $"Tap pet - {(session.IsDone(CareTask.Pet) ? "done" : "to do")}\n" +
                     $"Play - {(session.IsDone(CareTask.Play) ? "done" : "to do")}";
         }
 
@@ -191,17 +198,17 @@ namespace Pawgoons.UI
             else if (!_petTracked)
                 statusText.text = $"Lost the card - point back at it to find {petName}";
             else
-                statusText.text = $"{petName} is here! Feed, pet or play";
+                statusText.text = $"Tap {petName} to pet! Then Feed and Play";
 
             bool canAct = CanAct();
             feedButton.interactable = canAct;
-            petButton.interactable = canAct;
+            if (petButton != null) petButton.interactable = canAct;
             playButton.interactable = canAct;
         }
 
         void ShowToast(string message)
         {
-            if (toastGroup == null || toastText == null) return;
+            if (toastGroup == null || toastText == null || !isActiveAndEnabled) return;
             toastText.text = message;
             if (_toastRoutine != null) StopCoroutine(_toastRoutine);
             _toastRoutine = StartCoroutine(ToastRoutine());

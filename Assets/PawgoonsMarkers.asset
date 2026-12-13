@@ -23,7 +23,7 @@ MonoBehaviour:
     m_SerializedTextureGuid:
       m_GuidLow: 10809788847183417136
       m_GuidHigh: 17804363646303217064
-    m_Size: {x: 0, y: 0}
+    m_Size: {x: 0.1, y: 0.1}
     m_SpecifySize: 0
     m_Name: adoption_card
     m_Texture: {fileID: 0}
