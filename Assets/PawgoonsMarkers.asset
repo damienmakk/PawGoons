@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848409ee8ba454f42a5ddff137688a27, type: 3}
+  m_Name: PawgoonsMarkers
+  m_EditorClassIdentifier: Unity.XR.ARSubsystems::UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary
+  m_GuidLow: 5758320601397767933
+  m_GuidHigh: 1490550389991412404
+  m_DataStore:
+    m_Storage: []
+  m_Images:
+  - m_SerializedGuid:
+      m_GuidLow: 4982099438857567109
+      m_GuidHigh: 5588527633722978976
+    m_SerializedTextureGuid:
+      m_GuidLow: 10809788847183417136
+      m_GuidHigh: 17804363646303217064
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: adoption_card
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4961445636206566311
+      m_GuidHigh: 4280848472666384827
+    m_SerializedTextureGuid:
+      m_GuidLow: 7756570739848107760
+      m_GuidHigh: 11521751263077512793
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: food_card
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4726820791846764365
+      m_GuidHigh: 6820311852189205898
+    m_SerializedTextureGuid:
+      m_GuidLow: 12516802259151029256
+      m_GuidHigh: 387261621714139305
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: toy_card
+    m_Texture: {fileID: 0}
