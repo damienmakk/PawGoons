@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Pawgoons.Core;
 
@@ -6,6 +7,8 @@ namespace Pawgoons.Pet
     [RequireComponent(typeof(PetAnimationController))]
     public class PetController : MonoBehaviour
     {
+        public static event Action<CareTask> CareSucceeded;
+
         PetAnimationController _anim;
 
         void Awake()
@@ -18,7 +21,11 @@ namespace Pawgoons.Pet
             var stats = GetStats();
             if (stats == null) return CareResult.OnCooldown;
             var result = stats.TryFeed();
-            if (result == CareResult.Success) _anim.PlayEat();
+            if (result == CareResult.Success)
+            {
+                _anim.PlayEat();
+                CareSucceeded?.Invoke(CareTask.Feed);
+            }
             return result;
         }
 
@@ -27,7 +34,11 @@ namespace Pawgoons.Pet
             var stats = GetStats();
             if (stats == null) return CareResult.OnCooldown;
             var result = stats.TryPet();
-            if (result == CareResult.Success) _anim.PlayHappy();
+            if (result == CareResult.Success)
+            {
+                _anim.PlayHappy();
+                CareSucceeded?.Invoke(CareTask.Pet);
+            }
             return result;
         }
 
@@ -36,7 +47,11 @@ namespace Pawgoons.Pet
             var stats = GetStats();
             if (stats == null) return CareResult.OnCooldown;
             var result = stats.TryPlay();
-            if (result == CareResult.Success) _anim.PlayHappy();
+            if (result == CareResult.Success)
+            {
+                _anim.PlayHappy();
+                CareSucceeded?.Invoke(CareTask.Play);
+            }
             return result;
         }
 

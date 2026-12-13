@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8062224267275964713}
   - component: {fileID: 6265674918456383258}
   - component: {fileID: 5261276938416427600}
+  - component: {fileID: 3077562209380073840}
   m_Layer: 0
   m_Name: Pet_Cat
   m_TagString: Untagged
@@ -62,6 +63,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e78f8aa5da422a47848df82461d1b47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pawgoons.Pet.PetController
+--- !u!114 &3077562209380073840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5808810844483865523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ce1fbc81610ff846bec060327afa158, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Pawgoons.Pet.PetTouchInteraction
+  colliderPadding: 1.4
+  maxRayDistance: 10
 --- !u!1001 &5190340478675103922
 PrefabInstance:
   m_ObjectHideFlags: 0
