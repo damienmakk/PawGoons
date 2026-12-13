@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "925745769209",
+    "firebase_url": "https://asg1-pawgoons-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "asg1-pawgoons",
+    "storage_bucket": "asg1-pawgoons.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:925745769209:android:1eeeef32bf8a44d4981028",
+        "android_client_info": {
+          "package_name": "com.goondoom.pawgoons"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDB-lZY8d4JifYaxZR45GgSfqpiVPkDNiE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
