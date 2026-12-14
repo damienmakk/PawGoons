@@ -17,11 +17,7 @@ MonoBehaviour:
   font: {fileID: 0}
   uppercaseLabels: 1
   characterSpacing: 2
-<<<<<<< Updated upstream
   backgroundSprite: {fileID: 21300000, guid: 9556746f833bd304b84ef93b4940e13c, type: 3}
-=======
-  backgroundSprite: {fileID: 0}
->>>>>>> Stashed changes
   backgroundColor: {r: 0.827451, g: 0.79607844, b: 0.7490196, a: 1}
   textColor: {r: 0.22745098, g: 0.19215687, b: 0.16078432, a: 1}
   mutedTextColor: {r: 0.43137255, g: 0.38431373, b: 0.33333334, a: 1}
