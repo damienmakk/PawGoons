@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Pawgoons.AR;
 using Pawgoons.Pet;
@@ -25,12 +26,17 @@ namespace Pawgoons.Core
         ARImageTracker _tracker;
         TMP_Text _toggleLabel;
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        static void Bootstrap()
-        {
-            if (Instance == null && FindFirstObjectByType<AudioManager>() == null)
-                new GameObject("AudioManager").AddComponent<AudioManager>();
-        }
+       [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+static void Hook()
+{
+    SceneManager.sceneLoaded += (scene, mode) => Bootstrap();
+}
+
+static void Bootstrap()
+{
+    if (Instance == null && FindFirstObjectByType<AudioManager>() == null)
+        new GameObject("AudioManager").AddComponent<AudioManager>();
+}
 
         void Awake()
         {
