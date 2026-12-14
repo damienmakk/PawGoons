@@ -9,11 +9,8 @@ namespace Pawgoons.Online
 {
     public class FirebaseService : MonoBehaviour
     {
-        [Tooltip("Optional. Paste your Realtime Database URL here if the game says it cannot find the database. " +
-                 "Looks like https://YOUR-PROJECT-default-rtdb.asia-southeast1.firebasedatabase.app")]
         [SerializeField] string databaseUrl = "";
 
-        [Tooltip("Seconds to wait for Firebase before giving up and offering offline play.")]
         [SerializeField] float timeoutSeconds = 10f;
 
         static FirebaseService _instance;
